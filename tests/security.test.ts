@@ -1,0 +1,1 @@
+import{describe,it,expect}from"vitest";import{encryptSecret,decryptSecret}from"../server/security";describe("credential encryption",()=>{it("round-trips encrypted credentials",()=>{process.env.CREDENTIAL_ENCRYPTION_KEY="0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";expect(decryptSecret(encryptSecret("private-password"))).toBe("private-password")})});
