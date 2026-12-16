@@ -1,0 +1,11 @@
+services:
+  arena:
+    build: .
+    ports:
+      - "5400:5400"
+    env_file: .env
+    volumes:
+      - arena-data:/app/data
+    restart: unless-stopped
+volumes:
+  arena-data:

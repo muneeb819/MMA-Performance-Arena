@@ -1,0 +1,1 @@
+import{describe,it,expect}from"vitest";import{demoSnapshot}from"../server/demo";describe("demo snapshot",()=>{it("returns a populated normalized board",()=>{const s=demoSnapshot();expect(s.source).toBe("demo");expect(s.agents.length).toBeGreaterThan(0);expect(s.totals.calls).toBeGreaterThan(0);expect(s.agents.every(a=>a.id&&a.name)).toBe(true)})});
