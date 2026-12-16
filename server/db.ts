@@ -5,6 +5,6 @@ CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY,username TEXT NOT NULL UNIQ
 CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,expires_at TEXT NOT NULL,created_at TEXT DEFAULT CURRENT_TIMESTAMP);
 CREATE UNIQUE INDEX IF NOT EXISTS one_arena_admin ON users(role) WHERE role='admin';
 CREATE TABLE IF NOT EXISTS targets(id TEXT PRIMARY KEY,scope TEXT NOT NULL,scope_name TEXT NOT NULL,metric TEXT NOT NULL,target REAL NOT NULL,UNIQUE(scope,scope_name,metric));
-CREATE TABLE IF NOT EXISTS sale_dispositions(code TEXT PRIMARY KEY,label TEXT NOT NULL,enabled INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE IF NOT EXISTS sale_dispositions(code TEXT PRIMARY KEY,label TEXT NOT NULL,category TEXT NOT NULL DEFAULT 'sale',enabled INTEGER NOT NULL DEFAULT 1);
 CREATE TABLE IF NOT EXISTS arena_events(id TEXT PRIMARY KEY,event_type TEXT NOT NULL,entity_name TEXT NOT NULL,description TEXT NOT NULL,created_at TEXT DEFAULT CURRENT_TIMESTAMP);
-`);export function audit(event:string,detail:string,actorId?:string){db.prepare("INSERT INTO audit_log(event,detail,actor_id) VALUES(?,?,?)").run(event,detail.slice(0,1000),actorId||null)}
+`);try{db.exec("ALTER TABLE sale_dispositions ADD COLUMN category TEXT NOT NULL DEFAULT 'sale'")}catch{}export function audit(event:string,detail:string,actorId?:string){db.prepare("INSERT INTO audit_log(event,detail,actor_id) VALUES(?,?,?)").run(event,detail.slice(0,1000),actorId||null)}
