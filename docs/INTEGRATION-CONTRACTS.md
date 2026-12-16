@@ -12,7 +12,7 @@ The adapter uses documented Non-Agent API functions:
 
 Sale, DNC and transfer counts are derived only from status codes explicitly configured by the Admin in the categorized disposition mapping, using the documented status breakdown from call_status_stats. No default codes are assumed. Agent-level sales are not fabricated from campaign-level reports. Talk-time remains N/A until a verified report source is mapped. The raw response sample is exposed only in diagnostic metadata for Admin troubleshooting; do not expose it to viewers or public clients.
 
-The exact API user permissions, response headers, delimiter and campaign configuration vary by VICIdial version. Validate a real test response against the installed server before using numbers for payouts, compliance, or operational decisions. The parser intentionally keeps unknown/unmapped values out of sales totals.
+Daily report dates use REPORT_TIMEZONE (set it to the VICIdial reporting timezone, e.g. America/New_York). The exact API user permissions, response headers, delimiter and campaign configuration vary by VICIdial version. Validate a real test response against the installed server before using numbers for payouts, compliance, or operational decisions. The parser intentionally keeps unknown/unmapped values out of sales totals.
 
 ## MMA Voice Agent Console
 The adapter uses the actual inspected app routes:
