@@ -10,7 +10,7 @@ The adapter uses documented Non-Agent API functions:
 - call_status_stats for daily campaign/ingroup call totals and status breakdown.
 - call_dispo_report as a detailed report diagnostic.
 
-Sale counts are derived only from status codes explicitly configured in Arena's Sale disposition mapping, using the documented status breakdown from call_status_stats. No default sale codes are assumed. Agent-level sales are not fabricated from campaign-level reports. DNC, transfer and talk-time metrics remain N/A until a verified report source and mapping are configured. The raw response sample is exposed only in diagnostic metadata for Admin troubleshooting; do not expose it to viewers or public clients.
+Sale, DNC and transfer counts are derived only from status codes explicitly configured by the Admin in the categorized disposition mapping, using the documented status breakdown from call_status_stats. No default codes are assumed. Agent-level sales are not fabricated from campaign-level reports. Talk-time remains N/A until a verified report source is mapped. The raw response sample is exposed only in diagnostic metadata for Admin troubleshooting; do not expose it to viewers or public clients.
 
 The exact API user permissions, response headers, delimiter and campaign configuration vary by VICIdial version. Validate a real test response against the installed server before using numbers for payouts, compliance, or operational decisions. The parser intentionally keeps unknown/unmapped values out of sales totals.
 
