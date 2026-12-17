@@ -21,7 +21,7 @@ On first run, create the Admin account in the browser. The first account is the 
 The Express backend serves the built frontend and Socket.IO from the same origin. The app does not deploy itself.
 
 ## VICIdial connection
-Configure the base URL, Non-Agent API path /vicidial/non_agent_api.php, API user, password, and polling interval in Admin settings. Stored passwords are encrypted with AES-256-GCM. Do not use VICIdial database credentials, a MySQL connection, or Agent API.
+In Admin settings, enter the VICIdial server URL and authorized Non-Agent API username/password, then choose Test & connect. Arena uses /vicidial/non_agent_api.php automatically and manages the refresh interval. The connection test checks API version, campaign discovery, live-agent access and daily campaign-report access before saving. Stored passwords are encrypted with AES-256-GCM. Do not use VICIdial database credentials, a MySQL connection, or Agent API.
 
 The adapter uses version, logged_in_agents, campaigns_list, call_status_stats and call_dispo_report. The Non-Agent API user must have appropriate function permissions; report functions have different privilege requirements. A successful version check does not certify report access.
 
