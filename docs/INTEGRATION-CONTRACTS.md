@@ -3,7 +3,7 @@
 ## VICIdial
 The integration uses only /vicidial/non_agent_api.php; no VICIdial database connection and no Agent API are used.
 
-The adapter uses documented Non-Agent API functions:
+The adapter uses the fixed Non-Agent API endpoint /vicidial/non_agent_api.php; users only provide the server URL and authorized API credentials. The connection test validates the API version, discovers campaigns, and separately reports live-agent and campaign-report permissions. A reachable server can be connected even if some optional report permissions need administrator attention. The adapter uses documented Non-Agent API functions:
 - version for a connection check.
 - logged_in_agents for current agent status.
 - campaigns_list to discover campaign identifiers.
